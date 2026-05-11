@@ -12,7 +12,7 @@ const favouriteUsersSlice = createSlice({
             return newFavUsers
         },
         removeFavUser(state, action) {
-            let newFavUsers = state.filter(x => x != action.payload)
+            let newFavUsers = state.filter(x => x !== action.payload)
             saveFavouriteUsersToStorage(newFavUsers)
             return newFavUsers
         }

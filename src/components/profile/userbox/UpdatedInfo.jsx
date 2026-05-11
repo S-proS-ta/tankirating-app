@@ -37,7 +37,7 @@ export const UpdatedInfo = ({ user, snapshot }) => {
     <>
       <Card.Subtitle className={`d-flex align-items-center float-end align-middle ${fontClass} fs-6`}>
         <span className="d-none d-md-inline">Updated: {toHumanDateTime(snapshot.timestamp)}</span>
-        {user.status != 'DISABLED' && <UpdateHandler user={user} />}
+        {user.status !== 'DISABLED' && <UpdateHandler user={user} />}
         <Badge pill bg={statusMeta.bg} className="fs-6 ms-2 " >
           <AbbrContent abbr={statusMeta.abbr} content={statusMeta.title} />
         </Badge>

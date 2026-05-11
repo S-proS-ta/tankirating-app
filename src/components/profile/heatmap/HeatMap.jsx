@@ -13,7 +13,7 @@ import 'react-calendar-heatmap/dist/styles.css';
 import './HeatMap.css'
 
 import { matcher } from "../../../lib/matcher";
-import ReactTooltip from "react-tooltip";
+import { Tooltip as ReactTooltip } from 'react-tooltip'
 import { OptionRadio } from "../../control/OptionRadio";
 import { formatTime } from "../../../util/format";
 import { format } from "date-fns";
@@ -35,7 +35,10 @@ export function HeatMapView({ year, selector, property }) {
   function getTooltipAttrs(value) {
     if (value && value.date) {
       const valueStr = property.getValueStr ? property.getValueStr(value?.count) : value?.count;
-      return { 'data-tip': `${format(new Date(value.date), 'do MMM')}: ${valueStr}` }
+      return {
+        'data-tooltip-id': 'heatmap-tooltip',
+        'data-tooltip-content': `${format(new Date(value.date), 'do MMM')}: ${valueStr}`
+      }
     }
     return null
   }
@@ -58,7 +61,7 @@ export function HeatMapView({ year, selector, property }) {
           tooltipDataAttrs={getTooltipAttrs}
         />
       </div>
-      <ReactTooltip className="fs-6" />
+      <ReactTooltip id="heatmap-tooltip" className="fs-6" />
       <div className="d-flex justify-content-start mt-2">
         <p className="fs-5 mb-0">Total: {property.getTotalStr ? property.getTotalStr(total, heatMapSeries.length) : total}</p>
         <p className="fs-5 mb-0 d-none d-md-block ms-auto">Track Days: {heatMapSeries.length} </p>
