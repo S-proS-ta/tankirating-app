@@ -7,10 +7,10 @@ export async function apiLoadRating(period, offset, queryParams) {
   const {data} = await axios.get(`/account/rating/${period}/${offset}`, {
     params: queryParams
   })
-  const {pageNumber, pageSize} = data.ratingData.pageable
+  const {number, size} = data.ratingData.page
   data.ratingData.content.forEach((t, idx) => {
     postProcessTrack(t)
-    t.position = pageNumber * pageSize + idx + 1
+    t.position = number * size + idx + 1
   })
   return data
 }

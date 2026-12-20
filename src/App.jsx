@@ -25,7 +25,7 @@ function App() {
 
   useEffect(() => {
     initialize({
-      sitekey: 'MTPublic-jjbWzoVd7',
+      sitekey: 'MTPublic-WWRQqsGFq',
       theme: 'neowhite',
       lang: 'en'
     })
@@ -51,7 +51,7 @@ function App() {
           />
           <Route exact path='/trends' element={<GlobalStatPage />} />
           <Route exact path='/about' element={<AboutPage />} />
-          <Route exact path='/help' element={<HelpPage />} />
+          {/* <Route exact path='/help' element={<HelpPage />} /> */}
           <Route exact path='/auth' element={<AuthPage />} />
           <Route exact path='/admin' element={<AdminPage />} />
         </Routes>

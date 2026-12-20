@@ -35,6 +35,60 @@ function humanizeTrackModuleNames(track) {
 }
 
 
+function unionSkinsEquipmentWithDefault(track) {
+  if(track.targetId != 1) {
+    return;
+  }
+  let groupedActivities = {};
+  for (const h of track.activities.hulls) {
+    const baseName = h.name.split(" ")[0];
+    if (!groupedActivities[baseName]) {
+      groupedActivities[baseName] = {
+        name: baseName,
+        score: 0,
+        scorePercent: 0,
+        sh: 0,
+        time: 0,
+        timePercent: 0,
+        count: 0
+      };
+    }
+    groupedActivities[baseName].score += h.score;
+    groupedActivities[baseName].scorePercent += h.scorePercent;
+    groupedActivities[baseName].sh += h.sh;
+    groupedActivities[baseName].time += h.time;
+    groupedActivities[baseName].timePercent += h.timePercent;
+    groupedActivities[baseName].count++;
+    h.name = baseName;
+  }
+  track.activities.hulls = Object.values(groupedActivities);
+
+  groupedActivities = {};
+  for (const t of track.activities.turrets) {
+    const baseName = t.name.split(" ")[0];
+    if (!groupedActivities[baseName]) {
+      groupedActivities[baseName] = {
+        name: baseName,
+        score: 0,
+        scorePercent: 0,
+        sh: 0,
+        time: 0,
+        timePercent: 0,
+        count: 0
+      };
+    }
+    groupedActivities[baseName].score += t.score;
+    groupedActivities[baseName].scorePercent += t.scorePercent;
+    groupedActivities[baseName].sh += t.sh;
+    groupedActivities[baseName].time += t.time;
+    groupedActivities[baseName].timePercent += t.timePercent;
+    groupedActivities[baseName].count++;
+    t.name = baseName;
+  }
+  
+  track.activities.turrets = Object.values(groupedActivities);
+}
+
 function addAdditionalTrackProperties(track) {
   track.kd = track.deaths ? track.kills / track.deaths : null;
   track.kh = track.time ? Math.round(track.kills * 3600 / track.time) : null;
@@ -56,7 +110,8 @@ function addAdditionalTrackProperties(track) {
 }
 
 export function postProcessTrack(track) {
-  humanizeTrackModuleNames(track)
+  // humanizeTrackModuleNames(track)
+  unionSkinsEquipmentWithDefault(track)
   addAdditionalTrackProperties(track)
 }
 

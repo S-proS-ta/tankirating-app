@@ -26,7 +26,7 @@ export function GroupSummaryInfo({group, selector}) {
     const playedHours = Math.floor(info.playedTime / 3600)
     const playedDays = Math.floor(playedHours / 24)
     return (
-        <p className="mt-3 fs-4 text-center">{info.playedAccounts} Legends, {playedHours || '<1 h'} hours</p>
+        <p className="mt-3 fs-4 text-center">{info.playedAccounts} Legends, {playedHours || '<1 h'} hours (Skins are merged)</p>
     )
 
 

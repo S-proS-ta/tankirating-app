@@ -81,7 +81,7 @@ export const ACTIVITY_CATEGORIES = [
   { name: 'hulls', title: 'Hulls' },
   { name: 'turrets', title: 'Turrets' },
   { name: 'modes', title: 'Modes' },
-  { name: 'modules', title: 'Modules' }
+  { name: 'modules', title: 'Paints' }
 ]
 
 export const TRACK_PROPERTIES = [

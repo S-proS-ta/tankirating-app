@@ -44,7 +44,7 @@ export function makeAllTimeSummary(data) {
       ["Score/Kills", divide(data.score, data.kills, 1)],
       null,
       ["Fav. Mode", favMode],
-      ["Fav. Module", favModule]
+      ["Fav. Paint", favModule]
     ]
   }
 }
@@ -74,14 +74,13 @@ export function makeDiffSummary(data) {
       ['Time/Day', formatTime(time / totalDays)],
       ['Cry/Score', divide(data.cry, data.score, 2)],
       null,
-      ['Cry/Hour', formatBigNumber(divide(data.cry, hours))],
-      ['Kills/Hour', formatBigNumber(divide(data.kills, hours))],
-      ['Score/Hour', formatBigNumber(divide(data.score, hours))],
-      null, 
-      ['DD/Hour', divide(dd, hours)],
-      ['AID/Hour', divide(aid, hours)],
-      null,
-      ['BTR/Hour', batteryEnabled(new Date(data.trackEnd)) ?  `${btrPerHour} [${(btr / hours * 100 / 60).toFixed()}%]` : 'N/A'],
+      // ['Cry/Hour', formatBigNumber(divide(data.cry, hours))],
+      // ['Kills/Hour', formatBigNumber(divide(data.kills, hours))],
+      // ['Score/Hour', formatBigNumber(divide(data.score, hours))],
+      // null, 
+      // ['DD/Hour', divide(dd, hours)],
+      // ['AID/Hour', divide(aid, hours)],
+      //['BTR/Hour', batteryEnabled(new Date(data.trackEnd)) ?  `${btrPerHour} [${(btr / hours * 100 / 60).toFixed()}%]` : 'N/A'],
       null,
       ['Fav. Turret', favTurret],
       ['Fav. Hull', favHull],
@@ -94,16 +93,15 @@ export function makeDiffSummary(data) {
       ['K/D', divide(data.kills, data.deaths, 2)],
       ['Score/Kills', divide(data.score, data.kills, 2)],
       null,
-      ['Cry/7min', formatBigNumber(divide(data.cry, battles))],
-      ['Kills/7min', formatBigNumber(divide(data.kills, battles))],
-      ['Score/7min', formatBigNumber(divide(data.score, battles))],
-      null, 
-      ['DD/7min', divide(dd, battles)],
-      ['AID/7min', divide(aid, battles)],
+      // ['Cry/7min', formatBigNumber(divide(data.cry, battles))],
+      // ['Kills/7min', formatBigNumber(divide(data.kills, battles))],
+      // ['Score/7min', formatBigNumber(divide(data.score, battles))],
+      // null, 
+      // ['DD/7min', divide(dd, battles)],
+      // ['AID/7min', divide(aid, battles)],\
+      // ['Premium days', `${data.premiumDays} [${divide(data.premiumDays * 100, totalDays)}%]`],
       null,
-      ['Premium days', `${data.premiumDays} [${divide(data.premiumDays * 100, totalDays)}%]`],
-      null,
-      ['Fav. Module', favModule],
+      ['Fav. Paint', favModule],
       ['Fav. Mode', favMode],
     ]
   })

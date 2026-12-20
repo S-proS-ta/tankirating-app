@@ -26,7 +26,6 @@ export function AboutPage() {
   const About = lang.about
   return (
     <Container fluid='md mt-2'>
-      {lang.name === 'en' ? <Alert  variant="info" className="my-2">My english isn't good, so if yours is, and you want to help me with the article - pls <a href="#contact">contact</a> me</Alert> : <></>}
       <Card className="mb-5">
         <Card.Header>
           <div className="d-flex justify-content-between align-items-center">

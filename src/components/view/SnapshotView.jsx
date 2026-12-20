@@ -19,7 +19,7 @@ export function SnapshotView() {
   const pieActivities = [
     { name: "Turrets", activity: turrets, countLimit: 10 },
     { name: "Hulls", activity: hulls, countLimit: 5 },
-    { name: "Modules", activity: modules, countLimit: 10 },
+    { name: "Paints", activity: modules, countLimit: 10 },
     { name: "Modes", activity: modes, countLimit: 5 }
   ]
 

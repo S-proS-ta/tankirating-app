@@ -14,14 +14,14 @@ export function SummaryBadges({ summary }) {
 
   const badges = [
     <KdBadge key='kdph' kills={kills} deaths={deaths} />,
-    batteryEnabled(new Date(summary.trackEnd)) ? <PerHourBadge key='btrph' value={batteries} time={time} valueTitle='BTR' bgMatcher={btrPhBgMatcher} /> : <></>,
-    <PremiumBadge key='prem' premiumDays={premiumDays} totalDays={days} />,
-    <PerHourBadge key='ddph' value={dd} time={time} valueTitle='DD' bgMatcher={ddPhBgMatcher} />,
+    // batteryEnabled(new Date(summary.trackEnd)) ? <PerHourBadge key='btrph' value={batteries} time={time} valueTitle='BTR' bgMatcher={btrPhBgMatcher} /> : <></>,
+    // <PremiumBadge key='prem' premiumDays={premiumDays} totalDays={days} />,
+    // <PerHourBadge key='ddph' value={dd} time={time} valueTitle='DD' bgMatcher={ddPhBgMatcher} />,
 
-    <PerHourBadge key='cryph' value={cry} time={time} valueTitle='CRY' bgMatcher={cryPhBgMatcher} />,
-    <PerHourBadge key='scoreph' value={score} time={time} valueTitle='SCORE' bgMatcher={scorePhBgMatcher} />,
+    // <PerHourBadge key='cryph' value={cry} time={time} valueTitle='CRY' bgMatcher={cryPhBgMatcher} />,
+    // <PerHourBadge key='scoreph' value={score} time={time} valueTitle='SCORE' bgMatcher={scorePhBgMatcher} />,
     <TimePerDayBadge key='timepd' time={time} totalDays={days} />,
-    <PerHourBadge key='killph' value={kills} time={time} valueTitle='KILLS' bgMatcher={killsPhBgMatcher} />
+    // <PerHourBadge key='killph' value={kills} time={time} valueTitle='KILLS' bgMatcher={killsPhBgMatcher} />
   ]
 
   return (

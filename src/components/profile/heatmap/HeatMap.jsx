@@ -20,6 +20,7 @@ import { format } from "date-fns";
 
 const classTimeMatcher = matcher([1, [30], 2, [60], 3, [120], 4, [240], 5])
 const classGoldMatcher = matcher([[1], 1, [2], 2, [5], 3, [10], 4, [50], 5])
+const classKillMatcher = matcher([[1], 1, [50], 2, [125], 3, [250], 4, [500], 5])
 
 export function HeatMapView({ year, selector, property }) {
 
@@ -90,6 +91,17 @@ const properties = [
     }
   },
   {
+    name: 'kills',
+    title: 'Kills',
+    getCssClass(value) {
+      return classKillMatcher(value)
+    },
+    getTotalStr(value, days) {
+      const perWeek = (value * 7 / days).toFixed()
+      return `${value} kills [≈ ${perWeek} per week]`
+    }
+  },
+  {
     name: 'golds',
     title: 'Golds',
     getCssClass(value) {
@@ -100,19 +112,19 @@ const properties = [
       return `${value} [≈ ${perWeek} per week]`
     }
   },
-  {
-    name: 'premiumDays',
-    title: 'Premium',
-    getCssClass(value) {
-      return 3;
-    },
-    getValueStr(value) {
-      return value ? '+' : '-'
-    },
-    getTotalStr(value, days) {
-      return `${value}/${days} [${(value * 100 / days).toFixed()}%]`
-    }
-  }
+  // {
+  //   name: 'premiumDays',
+  //   title: 'Premium',
+  //   getCssClass(value) {
+  //     return 3;
+  //   },
+  //   getValueStr(value) {
+  //     return value ? '+' : '-'
+  //   },
+  //   getTotalStr(value, days) {
+  //     return `${value}/${days} [${(value * 100 / days).toFixed()}%]`
+  //   }
+  // }
 ]
 
 export function HeatMap({ initialYear }) {

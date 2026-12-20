@@ -20,7 +20,7 @@ export function UserProfileErrorHandler({ error, onRefresh }) {
           <Card.Body className="d-flex justify-content-center">
             <Button variant="warning mx-2" onClick={onRefresh}>Refresh</Button>
             <Button variant="success mx-2" onClick={() => setShow(true)}>Add user</Button>
-            <Button as="a" href={`https://ratings.tankionline.com/en/user/${username}`} target="_blank" rel="noopener noreferrer" variant="secondary mx-2">Official site</Button>
+            <Button as="a" href={`https://pro-tanki.online/en/ratings/${username}`} target="_blank" rel="noopener noreferrer" variant="secondary mx-2">Official site</Button>
           </Card.Body>
         </Card>
       </div>

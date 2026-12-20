@@ -18,17 +18,8 @@ const LINKS = [
     name: 'Trends'
   },
   {
-    link: '/online',
-    name: 'OnlineHub'
-  },
-  {
     link: '/about',
     name: 'About'
-  },
-  {
-    link: '/help',
-    name: 'Help Us!',
-    urgent: true
   },
   {
     link: '/admin',
@@ -41,7 +32,7 @@ function Link({link, idx, admin}) {
   if (link.admin && !admin) {
     return null
   }
-  const addStyle = link.urgent ? "fw-bold" : "fw-semibold"
+  const addStyle = link.urgent ? "fw-bold" : "fw-standard"
   return (
     <LinkContainer to={link.link} key={idx}>
       <Nav.Link id={`navlink-${idx}`} className={`${addStyle} mx-lg-3 fs-5`}>{link.name}</Nav.Link>
@@ -59,7 +50,7 @@ export function NavigationBar() {
       <Navbar bg="dark" variant="dark" expand="lg">
         <Container>
           <Navbar.Brand className="fs-4 user-select-none" onClick={() => document.getElementById('navlink-0').click()}>
-            TankiRating
+            *Pro*TankiRating
           </Navbar.Brand>
 
           <Navbar.Toggle aria-controls="main-navbar-nav" />
@@ -70,14 +61,13 @@ export function NavigationBar() {
               ))}
             </Nav>
             <Nav>
-              <VersionLink />
-              <Button variant="success" className="fw-semibold fs-5" onClick={() => setUserModalShow(true)}>Add users</Button>
+              {/* <VersionLink /> */}
+              <Button variant="success" className="fw-standard fs-5" onClick={() => setUserModalShow(true)}>Add users</Button>
             </Nav>
           </Navbar.Collapse>
         </Container>
       </Navbar>
       <UserAddHandler show={userModalShow} onClose={() => setUserModalShow(false)} />
-      <NeedMoneyAlert />
     </>
   )
 }
